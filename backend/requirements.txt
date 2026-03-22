@@ -1,0 +1,36 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+httpx
+pydantic
+pydantic-settings
+
+# Code parsing
+javalang
+regex
+
+# Graph
+networkx
+
+# NLP / ranking
+scikit-learn
+numpy
+
+# Token counting
+tiktoken
+
+# LLM
+openai
+google-generativeai
+
+# Git ingestion
+gitpython
+
+# FAISS (optional, for embedding-based retrieval)
+# faiss-cpu==1.8.0
+
+# Testing
+pytest
+pytest-asyncio
+httpx

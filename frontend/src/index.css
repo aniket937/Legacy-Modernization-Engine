@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-950 text-gray-100 antialiased;
+    background: #03060d;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-700;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-dark-800 border border-white/5 rounded-2xl shadow-card;
+    backdrop-filter: blur(12px);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    @apply border-brand-700/30 shadow-card-hover;
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 shadow-brand active:scale-95 disabled:opacity-50
+           disabled:cursor-not-allowed flex items-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-700 hover:bg-dark-600 text-gray-200 font-medium px-4 py-2 rounded-lg
+           border border-white/10 hover:border-brand-700/50 transition-all duration-200
+           flex items-center gap-2;
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-brand-400 font-medium px-3 py-2 rounded-lg
+           transition-colors duration-200 flex items-center gap-2;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-800 border border-white/10 rounded-xl px-4 py-3 text-gray-100
+           placeholder:text-gray-500 focus:outline-none focus:border-brand-600/60
+           focus:ring-2 focus:ring-brand-600/20 transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-white tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-gray-400 text-sm mt-1;
+  }
+
+  .metric-value {
+    @apply text-4xl font-black tracking-tight;
+    background: linear-gradient(135deg, #0adc7a, #33f59b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .tag {
+    @apply text-xs font-mono font-medium px-2 py-0.5 rounded-md;
+  }
+
+  .tag-cobol {
+    @apply tag bg-amber-900/40 text-amber-400 border border-amber-800/40;
+  }
+
+  .tag-java {
+    @apply tag bg-blue-900/40 text-blue-400 border border-blue-800/40;
+  }
+
+  .tag-python {
+    @apply tag bg-green-900/40 text-green-400 border border-green-800/40;
+  }
+
+  .tag-go {
+    @apply tag bg-cyan-900/40 text-cyan-400 border border-cyan-800/40;
+  }
+
+  .step-active {
+    @apply bg-brand-600/20 border-brand-600/60 text-brand-400;
+  }
+
+  .step-done {
+    @apply bg-brand-900/30 border-brand-800/50 text-brand-500;
+  }
+
+  .step-pending {
+    @apply bg-dark-700/50 border-white/5 text-gray-500;
+  }
+
+  .code-block {
+    @apply font-mono text-sm bg-dark-950 rounded-xl border border-white/5 overflow-auto p-4;
+    line-height: 1.6;
+  }
+
+  .removed-line {
+    @apply bg-red-900/20 text-red-400 line-through opacity-60;
+  }
+
+  .kept-line {
+    @apply text-gray-300;
+  }
+
+  .glow-dot {
+    @apply w-2 h-2 rounded-full bg-brand-500 animate-pulse-slow;
+    box-shadow: 0 0 6px #0adc7a;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #0adc7a 0%, #33f59b 50%, #76ffc0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #60a5fa, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-brand-glow {
+    border-color: rgba(10, 220, 122, 0.3);
+    box-shadow: 0 0 15px rgba(10, 220, 122, 0.1);
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000 ease-out;
+    background: linear-gradient(90deg, #009150, #0adc7a, #33f59b);
+  }
+}
